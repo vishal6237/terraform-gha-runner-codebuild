@@ -1,0 +1,23 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo Installing runtime packages
+      - apt-get update -y
+      - apt-get install -y curl unzip git
+  pre_build:
+    commands:
+      - echo Pre-build phase
+  build:
+    commands:
+      - echo Build phase for CodeBuild self-hosted runner
+  post_build:
+    commands:
+      - echo Post-build phase
+
+artifacts:
+  files:
+    - '**/*'
